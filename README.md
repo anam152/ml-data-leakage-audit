@@ -31,9 +31,31 @@ Alternatively upload Leakage_Study.ipynb to Colab and run all cells on CPU. The 
 - scores.csv contains all fits. cv_summary.csv and paired_change_pp.csv give unweighted fold statistics. verify.py independently recomputes five metrics, including AUC from ranks.
 - Leakage_Audit.pdf and Leakage_Cover.png are the measured run's portfolio assets. The report combines plotted results with interpretation specific to this run. Recheck prose when modifying the experiment.
 
-## Discuss the design
-Why parity? It gives a clear binary target for interpreting precision, recall and ROC curves. Why compare identical test panels? Changing test examples would also change difficulty. Why does the repair match baseline? Removing the injected rows restores the same training rows in the same order with fixed seeds. Why can a score fall? Fitting on extra rows changes the decision boundary. Overall accuracy can mask overlap. This experiment does not identify the exact mechanism of the decrease. A stronger follow-up would hold training size constant and evaluate new writers using writer identifiers.
+## Methodological Considerations
+## Methodological Considerations
 
+Digit parity classification provides a binary prediction
+task suitable for evaluating precision, recall, F1-score
+and ROC-AUC.
+
+Identical test partitions were maintained across experimental
+conditions to control for differences in sample difficulty.
+
+Following leakage removal, the original training observations
+and their ordering were restored. Fixed random seeds enabled
+verification of baseline recovery.
+
+The observed results demonstrate that data leakage does not
+uniformly increase classification accuracy across algorithms.
+
+## Limitations and Future Work
+
+- Training set size varied across contamination conditions.
+- Exact matching does not detect near-duplicate observations.
+- Writer-level independence was not established.
+- Further experiments could investigate multiple random
+  seeds, controlled contamination ratios and group-aware
+  validation strategies.
 ## Data credit
 E. Alpaydin and C. Kaynak, Optical Recognition of Handwritten Digits, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Via sklearn.datasets.load_digits. Pixels scaled by 16, labels converted to parity, partitions created for this study. No external data download needed.
 
